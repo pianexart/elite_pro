@@ -20,27 +20,45 @@ class StatTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tileColor = color ?? AppColors.primary;
-
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: tileColor.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: tileColor.withOpacity(0.2)),
+        gradient: LinearGradient(
+          colors: [tileColor.withOpacity(0.16), tileColor.withOpacity(0.04)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tileColor.withOpacity(0.28)),
+        boxShadow: [
+          BoxShadow(
+            color: tileColor.withOpacity(0.12),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (icon != null) ...[
-            Icon(icon, color: tileColor, size: 20),
-            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.all(7),
+              decoration: BoxDecoration(
+                color: tileColor.withOpacity(0.18),
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Icon(icon, color: tileColor, size: 18),
+            ),
+            const SizedBox(height: 10),
           ],
           Text(
-            label,
-            style: TextStyle(
+            label.toUpperCase(),
+            style: const TextStyle(
               color: AppColors.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
             ),
           ),
           const SizedBox(height: 4),
@@ -51,20 +69,21 @@ class StatTile extends StatelessWidget {
                 value,
                 style: TextStyle(
                   color: tileColor,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: -0.5,
                 ),
               ),
               if (unit != null) ...[
                 const SizedBox(width: 4),
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 2),
+                  padding: const EdgeInsets.only(bottom: 3),
                   child: Text(
                     unit!,
                     style: TextStyle(
-                      color: tileColor.withOpacity(0.7),
+                      color: tileColor.withOpacity(0.72),
                       fontSize: 13,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

@@ -22,7 +22,6 @@ class EliteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final btnColor = color ?? AppColors.primary;
-
     if (isOutlined) {
       return SizedBox(
         width: double.infinity,
@@ -31,19 +30,31 @@ class EliteButton extends StatelessWidget {
           onPressed: isLoading ? null : onPressed,
           style: OutlinedButton.styleFrom(
             side: BorderSide(color: btnColor, width: 1.5),
+            foregroundColor: btnColor,
           ),
           child: _buildChild(btnColor),
         ),
       );
     }
-
     return SizedBox(
       width: double.infinity,
       height: 56,
-      child: ElevatedButton(
-        onPressed: isLoading ? null : onPressed,
-        style: ElevatedButton.styleFrom(backgroundColor: btnColor),
-        child: _buildChild(Colors.white),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: btnColor.withOpacity(isLoading ? 0.15 : 0.42),
+              blurRadius: 22,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: ElevatedButton(
+          onPressed: isLoading ? null : onPressed,
+          style: ElevatedButton.styleFrom(backgroundColor: btnColor),
+          child: _buildChild(Colors.white),
+        ),
       ),
     );
   }
@@ -51,26 +62,24 @@ class EliteButton extends StatelessWidget {
   Widget _buildChild(Color textColor) {
     if (isLoading) {
       return SizedBox(
-        width: 24,
-        height: 24,
+        width: 22,
+        height: 22,
         child: CircularProgressIndicator(
-          strokeWidth: 2,
+          strokeWidth: 2.2,
           valueColor: AlwaysStoppedAnimation(textColor),
         ),
       );
     }
-
     if (icon != null) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, color: textColor, size: 20),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           Text(label, style: TextStyle(color: textColor)),
         ],
       );
     }
-
     return Text(label);
   }
 }

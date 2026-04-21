@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import '../../../theme/app_colors.dart';
-import '../../../providers/user_provider.dart';
 import 'identity_setup_screen.dart';
 
 class BaselineAuditScreen extends StatefulWidget {
   const BaselineAuditScreen({super.key});
-
   @override
   State<BaselineAuditScreen> createState() => _BaselineAuditScreenState();
 }
@@ -23,8 +21,8 @@ class _BaselineAuditScreenState extends State<BaselineAuditScreen> {
 
   final List<_AuditStep> _steps = [
     _AuditStep(
-      'What\'s your name?',
-      'We\'ll personalize your experience.',
+      'What\u2019s your name?',
+      'We\u2019ll personalize your experience.',
       Icons.person,
     ),
     _AuditStep(
@@ -75,44 +73,104 @@ class _BaselineAuditScreenState extends State<BaselineAuditScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Progress
-                LinearProgressIndicator(
-                  value: (_step + 1) / _steps.length,
-                  backgroundColor: AppColors.bgInput,
-                  valueColor: const AlwaysStoppedAnimation(AppColors.primary),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: (_step + 1) / _steps.length),
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, v, __) => LinearProgressIndicator(
+                      value: v,
+                      minHeight: 6,
+                      backgroundColor: AppColors.bgInput,
+                      valueColor: const AlwaysStoppedAnimation(
+                        AppColors.primary,
+                      ),
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Text(
                   'Step ${_step + 1} of ${_steps.length}',
-                  style: Theme.of(context).textTheme.bodySmall,
+                  style: const TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1,
+                  ),
                 ),
-                const SizedBox(height: 32),
-
-                // Header
-                Icon(_steps[_step].icon, size: 48, color: AppColors.primary),
+                const SizedBox(height: 28),
+                Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.primary.withOpacity(0.32),
+                            AppColors.primary.withOpacity(0.08),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: AppColors.primary.withOpacity(0.4),
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.primary.withOpacity(0.35),
+                            blurRadius: 20,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        _steps[_step].icon,
+                        size: 36,
+                        color: AppColors.primary,
+                      ),
+                    )
+                    .animate(key: ValueKey(_step))
+                    .scale(
+                      begin: const Offset(0.85, 0.85),
+                      end: const Offset(1, 1),
+                      duration: 350.ms,
+                      curve: Curves.easeOutBack,
+                    ),
                 const SizedBox(height: 16),
                 Text(
-                  _steps[_step].title,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
+                      _steps[_step].title,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    )
+                    .animate(key: ValueKey('t${_step}'))
+                    .fadeIn(duration: 300.ms)
+                    .slideX(begin: 0.06, end: 0),
                 const SizedBox(height: 8),
                 Text(
-                  _steps[_step].subtitle,
-                  style: Theme.of(context).textTheme.bodyLarge,
-                ),
-                const SizedBox(height: 32),
-
-                // Input
+                      _steps[_step].subtitle,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    )
+                    .animate(key: ValueKey('s${_step}'))
+                    .fadeIn(duration: 300.ms, delay: 80.ms),
+                const SizedBox(height: 28),
                 Expanded(child: _buildStepInput()),
-
-                // Next
                 SizedBox(
                   width: double.infinity,
                   height: 56,
-                  child: ElevatedButton(
-                    onPressed: _nextStep,
-                    child: Text(
-                      _step == _steps.length - 1 ? 'Continue' : 'Next',
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.primary.withOpacity(0.42),
+                          blurRadius: 22,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
+                    ),
+                    child: ElevatedButton(
+                      onPressed: _nextStep,
+                      child: Text(
+                        _step == _steps.length - 1 ? 'Continue' : 'Next',
+                      ),
                     ),
                   ),
                 ),
@@ -196,11 +254,16 @@ class _BaselineAuditScreenState extends State<BaselineAuditScreen> {
   }) {
     return Column(
       children: [
-        Text(
-          label,
-          style: Theme.of(
-            context,
-          ).textTheme.displayLarge?.copyWith(color: AppColors.primary),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: value, end: value),
+          duration: const Duration(milliseconds: 180),
+          builder: (_, v, __) => Text(
+            label,
+            style: Theme.of(context).textTheme.displayLarge?.copyWith(
+              color: AppColors.primary,
+              letterSpacing: -1.5,
+            ),
+          ),
         ),
         const SizedBox(height: 24),
         Slider(

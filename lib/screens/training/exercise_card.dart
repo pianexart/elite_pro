@@ -5,7 +5,6 @@ import '../../models/workout.dart';
 class ExerciseCard extends StatelessWidget {
   final Exercise exercise;
   final bool isEmergency;
-
   const ExerciseCard({
     super.key,
     required this.exercise,
@@ -24,8 +23,20 @@ class ExerciseCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.bgCardLight,
-        borderRadius: BorderRadius.circular(12),
+        gradient: LinearGradient(
+          colors: [AppColors.bgCardLight, AppColors.bgCard],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: categoryColor.withOpacity(0.25)),
+        boxShadow: [
+          BoxShadow(
+            color: categoryColor.withOpacity(0.10),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -33,7 +44,11 @@ class ExerciseCard extends StatelessWidget {
             width: 4,
             height: 40,
             decoration: BoxDecoration(
-              color: categoryColor,
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [categoryColor, categoryColor.withOpacity(0.4)],
+              ),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -44,28 +59,37 @@ class ExerciseCard extends StatelessWidget {
               children: [
                 Text(
                   exercise.name,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${exercise.sets} sets \u00d7 ${exercise.reps}',
+                  '${exercise.sets} sets × ${exercise.reps}',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              color: categoryColor.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(6),
+              gradient: LinearGradient(
+                colors: [
+                  categoryColor.withOpacity(0.25),
+                  categoryColor.withOpacity(0.08),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: categoryColor.withOpacity(0.35)),
             ),
             child: Text(
               exercise.category.name.toUpperCase(),
               style: TextStyle(
                 color: categoryColor,
                 fontSize: 10,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.5,
               ),
             ),
           ),
